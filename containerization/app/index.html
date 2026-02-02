@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS Sistem Operasi - Docker Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🐳 Hello from Docker Container!</h1>
+        <p>Aplikasi ini berjalan di dalam Docker container dengan Nginx.</p>
+
+        <div class="info-box">
+            <h2>Informasi Sistem</h2>
+            <ul>
+                <li><strong>Web Server:</strong> Nginx (Alpine)</li>
+                <li><strong>Port Mapping:</strong> Host:8080 → Container:80</li>
+                <li><strong>Database:</strong> MySQL 8.0</li>
+            </ul>
+        </div>
+
+        <div class="time-box">
+            <h2>🕐 Waktu Server</h2>
+            <p id="server-time">Loading...</p>
+            <button id="refresh-btn">Refresh Time</button>
+        </div>
+
+        <footer>
+            <p>UAS Sistem Operasi - 2024</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

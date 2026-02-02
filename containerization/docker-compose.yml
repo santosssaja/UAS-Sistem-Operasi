@@ -1,0 +1,50 @@
+services:
+  # Service 1: Web Server (Nginx)
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uas-web-server
+    ports:
+      - "8080:80"
+    # Volume mount dinonaktifkan karena konflik permission Windows/Linux
+    # Untuk development, uncomment baris di bawah dan rebuild
+    # volumes:
+    #   - ./app:/usr/share/nginx/html:ro
+    depends_on:
+      - database
+    networks:
+      - uas-network
+    restart: unless-stopped
+
+  # Service 2: Database (MySQL)
+  database:
+    image: mysql:8.0
+    container_name: uas-database
+    environment:
+      MYSQL_ROOT_PASSWORD: rahasia123
+      MYSQL_DATABASE: uas_db
+      MYSQL_USER: mahasiswa
+      MYSQL_PASSWORD: password123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql  # Persistent storage
+    networks:
+      - uas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+# Network untuk komunikasi antar container
+networks:
+  uas-network:
+    driver: bridge
+
+# Volume untuk persistensi data MySQL
+volumes:
+  mysql_data:
+    driver: local
